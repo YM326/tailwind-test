@@ -19,7 +19,30 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"]
+      "@hooks/*": [
+        "./src/hooks/*"
+      ],
+      "@components/*": [
+        "./src/components/*"
+      ],
+      "@defines/*": [
+        "./src/defines/*"
+      ],
+      "@stores/*": [
+        "./src/stores/*"
+      ],
+      "@utils/*": [
+        "./src/utils/*"
+      ],
+      "@apis/*": [
+        "./src/apis/*"
+      ],
+      "@mocks/*": [
+        "./src/mocks/*"
+      ],
+      "@icons/*": [
+        "./src/icons/*"
+      ]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
