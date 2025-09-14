@@ -3,6 +3,7 @@
 import { ButtonHTMLAttributes, Ref } from 'react';
 import classNames from 'classnames';
 import Spinner from '@components/common/spinner';
+import styles from './button.module.css';
 
 export type ButtonVariant = 'primary' | 'dark';
 export type ButtonStyle = 'fill' | 'outline';
@@ -31,99 +32,12 @@ export function Button(props: ButtonProps) {
   return (
     <>
       <button
-        className={classNames(`button-${variant}`, `button-${buttonStyle}`, `button-${buttonSize}`)}
+        className={`${styles.buttonPrimary} ${styles.buttonFill} flex items-start justify-center border-4 cursor-pointer hover:transition-colors hover:duration-200`}
         disabled={disabled || inProgress}
         {...rest}
       >
         {inProgress ? <Spinner size={20} /> : <div className={'button-inner'}>{children}</div>}
       </button>
-      <style jsx>{`
-        button {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          border-radius: 4px;
-          cursor: pointer;
-
-          &:hover {
-            transition: background 0.2s ease-in-out;
-          }
-        }
-
-        .button-primary {
-          &.button-fill {
-            color: ${Color.WHITE};
-            background: ${Color.SB100};
-          }
-
-          &.button-fill:hover {
-            background: ${Color.SB60};
-          }
-
-          &.button-fill:disabled {
-            color: ${Color.CG30};
-            background: ${Color.CG80};
-          }
-
-          &.button-outline {
-            color: ${Color.SB100};
-            border: 1px solid ${Color.SB100};
-            background: ${Color.WHITE};
-          }
-
-          &.button-outline:hover {
-            background: ${Color.KB30};
-          }
-
-          &.button-outline:disabled {
-            color: ${Color.CG30};
-            background: ${Color.CG80};
-          }
-        }
-
-        .button-dark {
-          &.button-fill {
-            color: ${Color.WHITE};
-            background: ${Color.CG20};
-          }
-
-          &.button-fill:hover {
-            background: ${Color.CG10};
-          }
-
-          &.button-fill:disabled {
-            color: ${Color.CG30};
-            background: ${Color.CG80};
-          }
-
-          &.button-outline {
-            color: ${Color.CG20};
-            border: 1px solid ${Color.CG20};
-            background: ${Color.WHITE};
-          }
-
-          &.button-outline:hover {
-            background: ${Color.CG90};
-          }
-
-          &.button-outline:disabled {
-            color: ${Color.CG30};
-            background: ${Color.CG80};
-          }
-        }
-
-        .button-big {
-          padding: 20px 25px;
-        }
-
-        .button-medium {
-          padding: 15px 20px;
-        }
-
-        .button-small {
-          padding: 10px 15px;
-        }
-      `}</style>
     </>
   );
 }
